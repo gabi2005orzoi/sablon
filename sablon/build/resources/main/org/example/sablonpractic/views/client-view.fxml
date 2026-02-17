@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.example.sablonpractic.controller.ClientController"
+           prefHeight="600.0" prefWidth="900.0">
+
+    <!-- Main Content -->
+    <VBox spacing="10.0">
+        <padding>
+            <Insets bottom="10" left="10" right="10" top="10"/>
+        </padding>
+
+        <!-- Header -->
+        <Label text="Client View - Items" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+        <!-- Filter Controls -->
+        <HBox spacing="15.0" alignment="CENTER_LEFT">
+            <Label text="Max Price:"/>
+            <Slider fx:id="priceSlider" min="0" max="1000" value="500" 
+                    showTickLabels="true" showTickMarks="true" majorTickUnit="200" 
+                    prefWidth="200"/>
+            
+            <Label text="Status:"/>
+            <ComboBox fx:id="statusCombo" prefWidth="120"/>
+            
+            <Label text="Date:"/>
+            <DatePicker fx:id="datePicker" prefWidth="130"/>
+            
+            <Button fx:id="filterButton" text="Apply Filter" onAction="#handleFilter"/>
+            <Button text="Simulate Long Task" onAction="#handleLongTask"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Table with Pagination -->
+        <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="nameColumn" text="Name" prefWidth="200"/>
+                <TableColumn fx:id="priceColumn" text="Price" prefWidth="100"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="dateColumn" text="Created Date" prefWidth="180"/>
+            </columns>
+            <placeholder>
+                <Label text="No items to display. Check database connection."/>
+            </placeholder>
+        </TableView>
+
+        <!-- Pagination Control -->
+        <HBox alignment="CENTER">
+            <Pagination fx:id="pagination" pageCount="1" currentPageIndex="0"/>
+        </HBox>
+
+    </VBox>
+
+    <!-- Loading Overlay (hidden by default) -->
+    <VBox alignment="CENTER" style="-fx-background-color: rgba(0,0,0,0.5);" visible="false">
+        <Label fx:id="loadingLabel" text="Loading..." 
+               style="-fx-font-size: 24; -fx-text-fill: white;" visible="false"/>
+    </VBox>
+
+</StackPane>
